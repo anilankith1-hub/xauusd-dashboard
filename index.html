@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURUM EDGE — XAUUSD Command Center</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#080b10;--panel:#10151d;--panel2:#0c1118;--line:#202a36;--muted:#8290a2;--text:#e9eef5;--gold:#d8b15c;--green:#25d695;--red:#ff6477;--blue:#6ca9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2633 0,#080b10 48%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#090d13d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:34px;height:34px;border:1px solid #80652f;border-radius:10px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:18px;background:linear-gradient(145deg,#272014,#10151d)}.brand b{letter-spacing:2px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:6px}
+main{max-width:1500px;margin:auto;padding:20px}.topline{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px;gap:12px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:700}.heading{font-size:23px;font-weight:750;letter-spacing:.2px;margin:4px 0}.sub{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;align-items:center}button,select{background:#151d28;border:1px solid #2a3544;color:var(--text);padding:9px 12px;border-radius:8px;font:inherit;font-size:12px}button{cursor:pointer}button:hover{border-color:var(--gold)}.primary{background:#2a2417;border-color:#80652f;color:#f1d38b}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.metric,.panel{background:linear-gradient(145deg,#121923,#0d1219);border:1px solid var(--line);border-radius:12px}.metric{padding:13px 15px}.metric label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}.metric strong{display:block;font-size:22px;margin-top:5px;font-weight:700;letter-spacing:.3px}.metric small{color:var(--muted);font-size:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}.panel{padding:14px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel-title{font-size:12px;font-weight:700;letter-spacing:1px}.panel-note{color:var(--muted);font-size:10px}.chart-wrap{height:470px;position:relative}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.side{display:flex;flex-direction:column;gap:12px}.setup{padding:16px;border-radius:10px;background:#0b1118;border:1px solid var(--line)}.setup-state{font-size:23px;font-weight:800;letter-spacing:1px;margin:4px 0}.wait{color:var(--gold)}.buy{color:var(--green)}.sell{color:var(--red)}.conditions{display:grid;gap:9px;margin-top:14px}.condition{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c5cfdb;border-bottom:1px solid #1d2732;padding-bottom:8px}.pill{font-size:9px;border-radius:20px;padding:3px 7px;background:#1a2530;color:var(--muted);letter-spacing:.5px}.pill.ok{background:#103326;color:var(--green)}.pill.no{background:#33251a;color:var(--gold)}.pill.bad{background:#351b24;color:var(--red)}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:52px}.heat span{border-radius:3px;background:#172b32}.heat-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:7px}.signal-log{display:grid;gap:8px}.logrow{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border:1px solid #1e2935;border-radius:8px;font-size:10px}.logrow b{letter-spacing:.5px}.muted{color:var(--muted)}.footer{margin-top:12px;color:#718095;font-size:10px;line-height:1.5}.statusbar{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:12px}.statusbar span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin:0 6px 1px 0}.error{color:var(--red)!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,1fr)}.chart-wrap{height:410px}}
+@media(max-width:560px){header{padding:0 13px}.header-right .hide-mobile{display:none}main{padding:13px}.topline{align-items:flex-start;flex-direction:column}.heading{font-size:20px}.metrics{gap:7px}.metric{padding:10px}.metric strong{font-size:19px}.side{grid-template-columns:1fr}.chart-wrap{height:360px}.panel{padding:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">A</div><div><b>AURUM EDGE</b><small>GOLD MARKET INTELLIGENCE</small></div></div>
+ <div class="header-right"><span><i class="live-dot"></i><span id="connection">CONNECTING</span></span><span class="hide-mobile" id="clock">--:--:--</span></div>
+</header>
+<main>
+ <div class="topline">
+  <div><div class="eyebrow">MARKET COMMAND CENTER / XAUUSD</div><div class="heading">Gold Trading Dashboard</div><div class="sub">5-minute execution view · Trend, structure, FVG retest confirmation</div></div>
+  <div class="actions"><select id="timeframe"><option value="5m" selected>5 MIN</option><option value="15m">15 MIN</option></select><button class="primary" id="refresh">↻ Refresh</button></div>
+ </div>
+ <section class="metrics">
+  <div class="metric"><label>Spot gold · USD / oz</label><strong id="price">—</strong><small id="price-change">Waiting for feed</small></div>
+  <div class="metric"><label>Market bias</label><strong id="bias">—</strong><small id="bias-detail">EMA 20 / EMA 50</small></div>
+  <div class="metric"><label>Latest signal</label><strong id="latest-signal">WAIT</strong><small id="signal-detail">Waiting for confirmation</small></div>
+  <div class="metric"><label>Data updated</label><strong id="updated">—</strong><small>Auto refresh every 60 seconds</small></div>
+ </section>
+ <div class="layout">
+  <section class="panel">
+   <div class="panel-head"><div><div class="panel-title">XAUUSD · CANDLESTICK CHART</div><div class="panel-note">BUY / SELL markers print after candle close</div></div><div class="panel-note" id="candle-count">— candles</div></div>
+   <div id="chart" class="chart-wrap"></div>
+   <div class="chart-legend"><span><i class="legend-dot" style="background:#d8b15c"></i>EMA 20</span><span><i class="legend-dot" style="background:#6ca9ff"></i>EMA 50</span><span><i class="legend-dot" style="background:#25d695"></i>BUY marker</span><span><i class="legend-dot" style="background:#ff6477"></i>SELL marker</span></div>
+   <div class="statusbar"><span id="feed-status">Feed initializing</span><span>Signals are rule-based, not guaranteed</span></div>
+  </section>
+  <aside class="side">
+   <section class="panel">
+    <div class="panel-head"><div class="panel-title">LIVE SETUP</div><span class="pill" id="setup-pill">SCANNING</span></div>
+    <div class="setup"><div class="eyebrow">CURRENT DECISION</div><div class="setup-state wait" id="setup-state">WAIT</div><div class="sub" id="setup-reason">Waiting for aligned conditions.</div>
+     <div class="conditions">
+      <div class="condition"><span>EMA trend</span><span class="pill" id="c-trend">—</span></div>
+      <div class="condition"><span>Market structure</span><span class="pill" id="c-structure">—</span></div>
+      <div class="condition"><span>FVG retest</span><span class="pill" id="c-fvg">—</span></div>
+      <div class="condition"><span>Confirmation candle</span><span class="pill" id="c-candle">—</span></div>
+      <div class="condition"><span>RSI momentum</span><span class="pill" id="c-rsi">—</span></div>
+     </div>
+    </div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><div class="panel-title">VOLUME PRESSURE MAP</div><span class="pill">ESTIMATED</span></div>
+    <div class="heat" id="heatmap"></div><div class="heat-caption"><span>SELL PRESSURE</span><span>BUY PRESSURE</span></div>
+    <div class="footer">Pressure is estimated from candle direction and volume. This is not exchange bid/ask footprint or order-book data.</div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><div class="panel-title">RECENT SIGNALS</div><span class="panel-note">Latest 5</span></div>
+    <div class="signal-log" id="signal-log"><div class="muted">No confirmed signals yet.</div></div>
+   </section>
+  </aside>
+ </div>
+ <div class="footer">Educational charting tool only. BUY/SELL markers are generated from EMA trend, recent structure, FVG retest and candle confirmation. Always independently assess spread, volatility and risk. No signal guarantees a profitable trade.</div>
+</main>
+<script>
+const API_SPOT='https://xaus.com/api/v1/spot?compact=1';
+const API_CHART=(tf)=>`https://xaus.com/api/v1/chart?symbol=xau&range=5d&interval=${tf}`;
+const $=id=>document.getElementById(id);
+let chart,candleSeries,ema20Series,ema50Series,markers=[],lastCandles=[];
+function initChart(){
+ if(!window.LightweightCharts){$('feed-status').textContent='Chart library did not load. Check internet connection.';$('feed-status').classList.add('error');return}
+ chart=LightweightCharts.createChart($('chart'),{width:$('chart').clientWidth,height:$('chart').clientHeight,layout:{background:{color:'#0d1219'},textColor:'#8b98a9'},grid:{vertLines:{color:'#17212c'},horzLines:{color:'#17212c'}},rightPriceScale:{borderColor:'#26313e'},timeScale:{borderColor:'#26313e',timeVisible:true,secondsVisible:false},crosshair:{mode:1}});
+ candleSeries=chart.addCandlestickSeries({upColor:'#25d695',downColor:'#ff6477',borderUpColor:'#25d695',borderDownColor:'#ff6477',wickUpColor:'#25d695',wickDownColor:'#ff6477'});
+ ema20Series=chart.addLineSeries({color:'#d8b15c',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+ ema50Series=chart.addLineSeries({color:'#6ca9ff',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+ new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth,height:$('chart').clientHeight})).observe($('chart'));
+}
+function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
+function parseCandles(json){
+ let a=Array.isArray(json)?json:(json?.points||json?.data||json?.candles||json?.results||json?.data?.points||[]);
+ if(!Array.isArray(a))return [];
+ return a.map(x=>{let t=num(x.t??x.time??x.timestamp),o=num(x.o??x.open),h=num(x.h??x.high),l=num(x.l??x.low),c=num(x.c??x.close),v=num(x.v??x.volume??0);if(t===null||o===null||h===null||l===null||c===null)return null;if(t>1e12)t=Math.floor(t/1000);return {time:Math.floor(t),open:o,high:h,low:l,close:c,volume:v||0}}).filter(Boolean).sort((a,b)=>a.time-b.time).filter((x,i,a)=>i===0||x.time!==a[i-1].time);
+}
+function ema(values,period){let out=[],k=2/(period+1),prev=null;values.forEach((v,i)=>{prev=prev===null?v:v*k+prev*(1-k);out.push({time:lastCandles[i].time,value:prev})});return out}
+function rsi(values,period=14){let out=Array(values.length).fill(50);for(let i=period;i<values.length;i++){let gains=0,loss=0;for(let j=i-period+1;j<=i;j++){let d=values[j]-values[j-1];if(d>0)gains+=d;else loss-=d}let rs=loss===0?100:gains/loss;out[i]=100-100/(1+rs)}return out}
+function buildSignals(cs,e20,e50,rs){
+ let out=[],state='';let lastSignal=-99;
+ for(let i=55;i<cs.length-1;i++){
+  const p=cs[i-1],c=cs[i],trendUp=e20[i].value>e50[i].value,trendDn=e20[i].value<e50[i].value;
+  const bullishStructure=c.close>Math.max(...cs.slice(i-5,i).map(x=>x.high));
+  const bearishStructure=c.close<Math.min(...cs.slice(i-5,i).map(x=>x.low));
+  let bullFvg=null,bearFvg=null;
+  for(let j=Math.max(2,i-8);j<=i-1;j++){if(cs[j].low>cs[j-2].high)bullFvg={low:cs[j-2].high,high:cs[j].low};if(cs[j].high<cs[j-2].low)bearFvg={low:cs[j].high,high:cs[j-2].low}}
+  const bullRetest=bullFvg&&c.low<=bullFvg.high&&c.low>=bullFvg.low&&c.close>bullFvg.high;
+  const bearRetest=bearFvg&&c.high>=bearFvg.low&&c.high<=bearFvg.high&&c.close<bearFvg.low;
+  const bullCandle=c.close>c.open&&c.close>p.high;
+  const bearCandle=c.close<c.open&&c.close<p.low;
+  if(i-lastSignal>=5&&trendUp&&bullRetest&&bullCandle&&rs[i]>=50){out.push({time:c.time,position:'belowBar',color:'#25d695',shape:'arrowUp',text:'BUY'});state='BUY';lastSignal=i}
+  else if(i-lastSignal>=5&&trendDn&&bearRetest&&bearCandle&&rs[i]<=50){out.push({time:c.time,position:'aboveBar',color:'#ff6477',shape:'arrowDown',text:'SELL'});state='SELL';lastSignal=i}
+ }
+ return out;
+}
+function setPill(id,txt,cls=''){let e=$(id);e.textContent=txt;e.className='pill '+cls}
+function renderConditions(cs,e20,e50,rs){
+ let i=cs.length-2;if(i<55)return;
+ let c=cs[i],p=cs[i-1],up=e20[i].value>e50[i].value,dn=!up;
+ let bullBreak=c.close>Math.max(...cs.slice(i-5,i).map(x=>x.high)),bearBreak=c.close<Math.min(...cs.slice(i-5,i).map(x=>x.low));
+ let bullFvg=false,bearFvg=false;
+ for(let j=Math.max(2,i-8);j<=i-1;j++){if(cs[j].low>cs[j-2].high&&c.low<=cs[j].low&&c.low>=cs[j-2].high&&c.close>cs[j].low)bullFvg=true;if(cs[j].high<cs[j-2].low&&c.high>=cs[j].high&&c.high<=cs[j-2].low&&c.close<cs[j].high)bearFvg=true}
+ let bullC=c.close>c.open&&c.close>p.high,bearC=c.close<c.open&&c.close<p.low;
+ let isBuy=up&&bullBreak&&bullFvg&&bullC&&rs[i]>=50,isSell=dn&&bearBreak&&bearFvg&&bearC&&rs[i]<=50;
+ setPill('c-trend',up?'BULLISH':'BEARISH',up?'ok':'bad');setPill('c-structure',bullBreak?'UP BREAK':bearBreak?'DOWN BREAK':'NO BREAK',bullBreak||bearBreak?'ok':'no');
+ setPill('c-fvg',bullFvg?'BULL RETEST':bearFvg?'BEAR RETEST':'NOT CONFIRMED',bullFvg||bearFvg?'ok':'no');setPill('c-candle',bullC?'BULL CLOSE':bearC?'BEAR CLOSE':'WAIT CLOSE',bullC||bearC?'ok':'no');setPill('c-rsi',rs[i].toFixed(0),rs[i]>=50?'ok':'no');
+ let side=isBuy?'BUY':isSell?'SELL':'WAIT';$('setup-state').textContent=side;$('setup-state').className='setup-state '+(isBuy?'buy':isSell?'sell':'wait');$('latest-signal').textContent=side;$('latest-signal').style.color=isBuy?'var(--green)':isSell?'var(--red)':'var(--gold)';
+ $('setup-reason').textContent=isBuy?'Bullish FVG retest and candle confirmation detected.':isSell?'Bearish FVG retest and candle confirmation detected.':'Required trend, structure, FVG retest and candle confirmation are not all aligned.';$('signal-detail').textContent=isBuy||isSell?'Conditions confirmed on latest closed candle':'Waiting for all entry conditions';setPill('setup-pill',side, isBuy?'ok':isSell?'bad':'no');
+ $('bias').textContent=up?'BULLISH':'BEARISH';$('bias').style.color=up?'var(--green)':'var(--red)';$('bias-detail').textContent=`EMA20 ${e20[i].value.toFixed(2)} · EMA50 ${e50[i].value.toFixed(2)}`;
+}
+function renderHeat(cs){let a=cs.slice(-12);$('heatmap').innerHTML='';a.forEach(c=>{let s=document.createElement('span');let intensity=Math.min(.95,.18+Math.abs(c.close-c.open)/Math.max(.01,c.high-c.low)*.75);s.style.background=c.close>=c.open?`rgba(37,214,149,${intensity})`:`rgba(255,100,119,${intensity})`;s.title=`${c.close>=c.open?'Buy':'Sell'} pressure estimate · volume ${Math.round(c.volume)}`;$('heatmap').appendChild(s)})}
+function renderLog(cs,signals){let items=signals.slice(-5).reverse();$('signal-log').innerHTML=items.length?items.map(s=>`<div class="logrow"><b style="color:${s.text==='BUY'?'var(--green)':'var(--red)'}">${s.text}</b><span>${new Date(s.time*1000).toLocaleString()}</span><span>${cs.find(c=>c.time===s.time)?.close?.toFixed(2)||''}</span></div>`).join(''):'<div class="muted">No confirmed signals yet.</div>'}
+async function load(){
+ $('connection').textContent='UPDATING';$('feed-status').textContent='Fetching market data…';$('feed-status').classList.remove('error');
+ try{
+  const tf=$('timeframe').value==='15m'?'15m':'5m';
+  const [spotRes,chartRes]=await Promise.all([fetch(API_SPOT,{cache:'no-store'}),fetch(API_CHART(tf),{cache:'no-store'})]);
+  if(!spotRes.ok||!chartRes.ok)throw Error('Market provider returned HTTP '+(!spotRes.ok?spotRes.status:chartRes.status));
+  const spot=await spotRes.json(),raw=await chartRes.json();let cs=parseCandles(raw);
+  if(cs.length<60)throw Error('Not enough candle history received ('+cs.length+').');
+  lastCandles=cs;
+  const price=num(spot.spot_usd_oz??spot.price??spot.data?.spot_usd_oz);if(price!==null)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const closes=cs.map(c=>c.close),e20=ema(closes,20),e50=ema(closes,50),rs=rsi(closes);
+  candleSeries.setData(cs.map(({time,open,high,low,close})=>({time,open,high,low,close})));ema20Series.setData(e20);ema50Series.setData(e50);
+  markers=buildSignals(cs,e20,e50,rs);candleSeries.setMarkers(markers);chart.timeScale().fitContent();
+  renderConditions(cs,e20,e50,rs);renderHeat(cs);renderLog(cs,markers);
+  $('candle-count').textContent=cs.length+' candles';$('updated').textContent=new Date().toLocaleTimeString();$('connection').textContent='LIVE FEED';$('feed-status').textContent='Market data connected · last closed candle used for signals';$('price-change').textContent='Spot feed · XAUUSD';
+ }catch(err){$('connection').textContent='FEED ERROR';$('feed-status').textContent=err.message+' — check connection/API access';$('feed-status').classList.add('error');$('setup-reason').textContent='Market data unavailable. No new signals are being calculated.'}
+}
+$('refresh').addEventListener('click',load);$('timeframe').addEventListener('change',load);$('clock').textContent=new Date().toLocaleTimeString();setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString(),1000);
+initChart();load();setInterval(load,60000);
+</script>
+</body></html>
