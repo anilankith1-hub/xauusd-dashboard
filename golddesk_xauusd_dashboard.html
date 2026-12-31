@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoldDesk — XAUUSD Institutional Market Dashboard</title>
+<style>
+:root{--bg:#080d16;--panel:#101927;--panel2:#0c1420;--line:#223247;--text:#e8eef7;--muted:#91a1b6;--gold:#e5b84b;--green:#42c99a;--red:#f07878;--blue:#77a9f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#17283d 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.status{border:1px solid #2b594b;background:#10251f;color:#83e0bb;border-radius:20px;padding:6px 11px;font-size:11px}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+.kicker{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.value{font-size:22px;font-weight:750;margin:6px 0 2px}.hint{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}.sectionhead h2{font-size:14px;margin:0;letter-spacing:.04em}.tag{font-size:10px;color:var(--gold);border:1px solid #6b5425;padding:3px 7px;border-radius:6px}
+.maincols{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px}
+.chartbox{height:540px;overflow:hidden;border-radius:9px}.tvbox{height:390px;overflow:hidden}.tvbox.tall{height:500px}
+iframe{width:100%;height:100%;border:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checks{display:grid;gap:9px}.check{display:flex;align-items:flex-start;gap:9px;color:#cbd6e4;font-size:12px}.check input{accent-color:var(--gold);margin-top:3px}
+select,input{background:#0a111c;border:1px solid #304258;color:var(--text);border-radius:7px;padding:8px;min-width:0}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:9px}.calc label{display:grid;gap:4px;color:var(--muted);font-size:11px}
+.result{padding:10px;background:#0a111c;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.result strong{color:var(--gold);font-size:18px}
+.note{font-size:11px;color:var(--muted);line-height:1.55}.warning{border-left:3px solid var(--gold);padding:9px 11px;background:#211c10;color:#d9c99e;font-size:11px;border-radius:5px}
+footer{text-align:center;color:#718198;font-size:10px;padding:8px 0 18px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.maincols,.two{grid-template-columns:1fr}.chartbox{height:480px}}
+@media(max-width:520px){main{padding:10px}.grid{gap:8px}.card{padding:11px}.value{font-size:19px}.chartbox{height:410px}header{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">GOLD<span>DESK</span> <span style="color:#718198;font-weight:500">/ XAUUSD</span></div><div class="sub">Institutional-style market context · independent trader workspace</div></div>
+ <div class="status">● LIVE WIDGETS · DATA BY THIRD PARTIES</div>
+</header>
+<main>
+ <div class="grid">
+  <div class="card"><div class="kicker">Primary market</div><div class="value">XAUUSD</div><div class="hint">Gold / US Dollar · spot reference chart</div></div>
+  <div class="card"><div class="kicker">Dollar index</div><div class="value">DXY</div><div class="hint">Dollar strength context · not a direct signal</div></div>
+  <div class="card"><div class="kicker">US 10-year yield</div><div class="value">US10Y</div><div class="hint">Rates context · nominal yield proxy</div></div>
+  <div class="card"><div class="kicker">Event risk</div><div class="value">Calendar</div><div class="hint">Check high-impact US releases before trading</div></div>
+ </div>
+ <div class="maincols">
+  <section class="card">
+   <div class="sectionhead"><h2>GOLD · LIVE CHART</h2><span class="tag">5 MIN DEFAULT</span></div>
+   <div class="chartbox"><div class="tradingview-widget-container" style="height:100%;width:100%">
+    <div id="tv_chart" style="height:100%;width:100%"></div>
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script>
+    new TradingView.widget({autosize:true,symbol:"OANDA:XAUUSD",interval:"5",timezone:"Etc/UTC",theme:"dark",style:"1",locale:"en",enable_publishing:false,allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,calendar:false,studies:["STD;EMA"],container_id:"tv_chart"});
+    </script>
+   </div></div>
+   <p class="note">Chart prices depend on the selected provider and may differ from your broker's executable bid/ask. Use your broker for entries and stop-loss execution.</p>
+  </section>
+  <aside style="display:grid;gap:14px;align-content:start">
+   <section class="card"><div class="sectionhead"><h2>MACRO SNAPSHOT</h2><span class="tag">CONTEXT</span></div>
+    <div class="tvbox"><iframe title="Market overview" src="https://www.tradingview.com/widgetembed/?frameElementId=market_overview&symbol=FX%3AXAUUSD&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0b1220&studies=[]&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&hidevolume=1&hidelegend=0&locale=en"></iframe></div>
+   </section>
+   <section class="card"><div class="sectionhead"><h2>PRE-TRADE CHECK</h2><span class="tag">MANUAL</span></div>
+    <div class="checks">
+     <label class="check"><input type="checkbox"> Higher-timeframe direction is clear (1H / 4H)</label>
+     <label class="check"><input type="checkbox"> DXY and US yields have been checked</label>
+     <label class="check"><input type="checkbox"> High-impact news timing checked</label>
+     <label class="check"><input type="checkbox"> Liquidity sweep / breakout level identified</label>
+     <label class="check"><input type="checkbox"> Entry trigger and invalidation are defined</label>
+     <label class="check"><input type="checkbox"> Position risk is within my limit</label>
+    </div>
+   </section>
+  </aside>
+ </div>
+ <div class="two">
+  <section class="card"><div class="sectionhead"><h2>INTER-MARKET WATCH</h2><span class="tag">LIVE CHARTS</span></div>
+   <div class="tvbox tall"><iframe title="DXY and US yields" src="https://www.tradingview.com/widgetembed/?frameElementId=market_quotes&symbols=%5B%7B%22 proName%22%3A%22TVC%3ADXY%22%2C%22title%22%3A%22US%20Dollar%20Index%22%7D%2C%7B%22proName%22%3A%22TVC%3AUS10Y%22%2C%22title%22%3A%22US%2010Y%20Yield%22%7D%2C%7B%22proName%22%3A%22COMEX%3AGC1!%22%2C%22title%22%3A%22Gold%20Futures%22%7D%5D&colorTheme=dark&isTransparent=true&locale=en"></iframe></div>
+   <p class="note">A stronger dollar or rising yields can pressure gold, but relationships are not constant. Confirm with price action and current news.</p>
+  </section>
+  <section class="card"><div class="sectionhead"><h2>ECONOMIC EVENT CALENDAR</h2><span class="tag">NEWS RISK</span></div>
+   <div class="tvbox tall"><iframe title="Economic calendar" src="https://www.tradingview.com/widgetembed/?frameElementId=economic_calendar&locale=en& importance=1&colorTheme=dark&isTransparent=true&width=100%&height=100%"></iframe></div>
+   <p class="note">Calendar availability and event times are supplied by the embedded provider. Check the event's local time and official release source.</p>
+  </section>
+ </div>
+ <section class="card">
+  <div class="sectionhead"><h2>POSITION RISK CALCULATOR</h2><span class="tag">YOUR ACCOUNT SETTINGS</span></div>
+  <div class="calc">
+   <label>Account balance (USD)<input id="balance" type="number" value="1000" min="0" step="50"></label>
+   <label>Risk per trade (%)<input id="risk" type="number" value="1" min="0.1" max="10" step="0.1"></label>
+   <label>Stop distance (USD in gold price)<input id="stop" type="number" value="5" min="0.01" step="0.1"></label>
+   <label>Contract value ($ per $1 move per 1 lot)<input id="contract" type="number" value="100" min="0.01" step="1"></label>
+  </div>
+  <div class="result">Maximum planned loss: <strong id="loss">$10.00</strong> · Illustrative position size: <strong id="lots">0.020 lots</strong></div>
+  <p class="note">Formula assumes your broker's contract value is correct and excludes spread, commission, slippage and gaps. Gold contract specifications vary by broker. Verify the contract size before using this result.</p>
+ </section>
+ <div class="warning"><b>Important:</b> This is a market-analysis workspace, not a Bloomberg feed and not an automated institutional order-flow or buy/sell signal system. It does not show verified COMEX order-book depth, bank positions or live institutional flows. Embedded widgets require internet access and may be delayed or unavailable.</div>
+</main>
+<footer>GOLDDESK · Educational use only · Verify all prices, contract specifications and economic releases with your broker / official sources.</footer>
+<script>
+function calc(){const b=Number(document.getElementById('balance').value)||0,r=Number(document.getElementById('risk').value)||0,s=Number(document.getElementById('stop').value)||0,c=Number(document.getElementById('contract').value)||0;const loss=b*r/100;const lots=(s*c)>0?loss/(s*c):0;document.getElementById('loss').textContent='$'+loss.toFixed(2);document.getElementById('lots').textContent=lots.toFixed(3)+' lots'}
+document.querySelectorAll('.calc input').forEach(x=>x.addEventListener('input',calc));calc();
+</script>
+</body></html>
